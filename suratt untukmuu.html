@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surat Rahasia</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: #ffeef2;
+        padding-top: 50px;
+    }
+
+    .surat {
+        background: white;
+        width: 400px;
+        margin: auto;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    input {
+        padding: 10px;
+        width: 200px;
+    }
+
+    button {
+        padding: 10px 20px;
+        cursor: pointer;
+    }
+
+    #hasil {
+        margin-top: 20px;
+    }
+
+    img {
+        width: 250px;
+        margin-top: 15px;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="surat">
+    <h1>💌 Surat Rahasia</h1>
+
+    <p>Masukkan namamu untuk membuka surat ini:</p>
+
+    <input type="text" id="nama" placeholder="Nama kamu">
+    <button onclick="cekNama()">Buka Surat</button>
+
+    <div id="hasil"></div>
+
+    <img
+        id="bunga"
+        src="https://threebouquets.com/cdn/shop/files/giant-product-new2_800x.jpg?v=1715312141"
+        alt="Bunga">
+</div>
+
+<script>
+function cekNama() {
+    const nama = document.getElementById("nama").value;
+    const hasil = document.getElementById("hasil");
+    const bunga = document.getElementById("bunga");
+    
+    const daftarNama = ["IZMA", "alizz", "IZMAAA", "IZMALAH", "IZMALAHH", "ALIZMA", "ALIZMA HUSNU FIKRIYYA"];
+
+    if (daftarNama.includes(nama.toUpperCase())) {
+        hasil.innerHTML = `
+            <h2>🌷 Hai IZMA sayanggggg!</h2>
+            <p>
+                Terima kasih sudah hadir di hidupku.
+                Semoga hari-harimu selalu dipenuhi
+                kebahagiaan, kesehatan, dan senyuman.
+                ILOVEYOUUUUUUUUUU! 💖<br>
+                - <br>
+                heheheh buket virtual dulu yaaaaa 
+                nanti yang asli nya yaaaaa heheheh maafff yaaa cantikkkk
+
+            </p>
+        `;
+
+        bunga.style.display = "block";
+    } else {
+        hasil.innerHTML =
+            "<p>❌ SIAPA YAAAAA!!!!!.</p>";
+
+        bunga.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
